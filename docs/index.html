@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<!-- demo-chrome --><meta name="theme-color" content="#f4f2ec"><link rel="icon" href="https://pranavgudise.dev/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="https://pranavgudise.dev/kit/demo.css"><!-- /demo-chrome -->
+<!-- demo-chrome --><meta name="theme-color" content="#ffffff"><link rel="icon" href="https://pranavgudise.dev/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="https://pranavgudise.dev/kit/demo.css"><!-- /demo-chrome -->
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,7 +10,7 @@
 <style>
 .head h1{margin:40px 0 14px}
 .head .lead{max-width:42em}
-.board{margin:32px 0 0;border:1px solid var(--rule);border-radius:16px;background:#fbfaf6;overflow:hidden;scroll-margin-top:24px}
+.board{margin:32px 0 0;border:1px solid var(--rule);border-radius:16px;background:#f7f7f5;overflow:hidden;scroll-margin-top:24px}
 .vline{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:center;padding:22px 24px 20px}
 .vline h2{all:unset;display:block;font:400 34px/1.1 var(--serif)}
 .vline p{grid-column:1/-1;margin:0;font-size:17px;max-width:48em}
@@ -67,7 +67,7 @@
 .side nav a:hover{color:var(--ink)}
 .side pre{font-size:12px;margin:6px 0 0}
 .note{color:var(--ink-2);font-size:15px;max-width:46em;margin-top:14px}
-.bars{border:1px solid var(--rule);border-radius:16px;background:#fbfaf6;padding:18px 20px 14px}
+.bars{border:1px solid var(--rule);border-radius:16px;background:#f7f7f5;padding:18px 20px 14px}
 .bars svg{display:block;width:100%;height:auto}
 .bars text{font:400 13px var(--sans);fill:var(--ink)}
 .bars text.n{font:400 22px var(--serif)}
@@ -242,7 +242,7 @@ function drawBars(){
       `<rect x="${left}" y="${y}" width="${sx(r[1])-left}" height="${bh}" rx="4" ${fill}/>`+
       `<text class="n" x="${sx(r[1])+10}" y="${y+21}">${fmt(r[1])}%</text>`;
   });
-  box.innerHTML = `<svg viewBox="0 0 ${w} ${rows.length*rh+26}" role="img" aria-label="Buy rate below the reps: naive ${S.naive_buy_rate_change_pct}%, gated on covered loads ${S.gated_buy_rate_change_pct_covered_loads}%, gated across all loads ${S.gated_buy_rate_change_pct_all_loads}%"><defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#fbfaf6"/><line x1="0" y1="0" x2="0" y2="6" stroke="var(--ink)" stroke-width="1.5"/></pattern></defs>${out}</svg>`;
+  box.innerHTML = `<svg viewBox="0 0 ${w} ${rows.length*rh+26}" role="img" aria-label="Buy rate below the reps: naive ${S.naive_buy_rate_change_pct}%, gated on covered loads ${S.gated_buy_rate_change_pct_covered_loads}%, gated across all loads ${S.gated_buy_rate_change_pct_all_loads}%"><defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#f7f7f5"/><line x1="0" y1="0" x2="0" y2="6" stroke="var(--ink)" stroke-width="1.5"/></pattern></defs>${out}</svg>`;
   document.getElementById("bars-note").textContent = `On ${S.loads_where_cheapest_option_is_blocked} of the ${S.loads_with_any_option} loads with any option, the cheapest quote came from a blocked carrier, and on ${S.loads_where_cheapest_option_needs_review} more it needed a rep check first. The agent beat the rep's rate on ${S.covered_loads_agent_beat_rep_rate} of the ${S.loads_covered_by_passing_option} covered loads. The sample was built to show this gap: a cheap quote from an inactive or underinsured carrier is a risk, not a saving.`;
 }
 drawBars();
